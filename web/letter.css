@@ -1,0 +1,106 @@
+/* ===== ฟอนต์เอกสาร: TH SarabunPSK (ฝังไฟล์ไว้ในโฟลเดอร์ fonts ใช้ได้แม้เครื่องไม่ได้ติดตั้ง) ===== */
+@font-face { font-family: 'DocSarabunPSK'; font-weight: 400; src: url('fonts/THSarabunPSK.ttf') format('truetype'); }
+@font-face { font-family: 'DocSarabunPSK'; font-weight: 700; src: url('fonts/THSarabunPSK-Bold.ttf') format('truetype'); }
+/* ===== หน้ากระดาษ A4 (ใช้ทั้งหน้าเจ้าหน้าที่และตัวอย่างในฟอร์ม) ===== */
+.page { width: 210mm; min-height: 297mm; padding: 12mm 20mm 15mm 30mm; background: #fff; color: #000;
+  font-family: 'DocSarabunPSK', 'TH SarabunPSK', sans-serif; font-size: 16pt; line-height: 1.2;
+  position: relative; box-sizing: border-box; }
+.page p { margin: 0; }
+
+/* --- หน้าหนังสือ --- */
+/* หัวหนังสือ: ตราอยู่กลาง บรรทัด "ที่" และชื่อคณะอยู่ระดับเดียวกับส่วนล่างของตรา (ที่อยู่เริ่ม 125 มม. จากขอบกระดาษ) */
+.letter-page .logo, .letter-page .logo-space { display: block; width: 33mm; height: 33mm; margin: 1mm 0 -9mm 59.5mm; }
+.letter-page .head { display: flex; align-items: flex-start; position: relative; }
+.letter-page .no { width: 95mm; flex: none; }
+.letter-page .org { flex: none; white-space: nowrap; }
+.letter-page .date { margin: 3mm 0 5mm 70mm; min-height: 1.5em; }
+.letter-page .hang { display: flex; margin-bottom: 1.5mm; }
+.letter-page .hang .lbl { width: 14mm; flex: none; }
+.letter-page .hang .lbl.wide { width: auto; margin-right: 2mm; }
+.letter-page .para { text-indent: 20mm; margin-top: 5mm; }
+.letter-page .obj { list-style: none; margin: 0; padding: 0 0 0 20mm; }
+.letter-page .obj li { display: flex; }
+.letter-page .obj .n { flex: none; width: 5mm; }
+.letter-page .sign { margin: 10mm 0 0 65mm; text-align: center; width: 85mm; }
+.letter-page .sign-space { height: 16mm; }
+.letter-page .foot { position: absolute; bottom: 22mm; left: 30mm; }
+.letter-page .encl { display: flex; margin-bottom: 1.5mm; }
+.letter-page .encl-list { display: grid; grid-template-columns: auto auto; column-gap: 14mm; justify-content: start; }
+
+/* รายชื่อนักศึกษา: ชื่อ | รหัส | โทร (ใช้ในหนังสือแบบสหกิจ แบบตอบรับ และหน้ารายชื่อ) */
+.page .slist { list-style: none; margin: 1mm 0 0; padding: 0 0 0 20mm; }
+.page .slist li { display: flex; gap: 6mm; white-space: nowrap; }
+.page .slist li > span:nth-child(1) { min-width: 52mm; }
+.page .slist li > span:nth-child(2) { min-width: 40mm; }
+.letter-page.coop .slist { padding-left: 15mm; }
+/* แบบสหกิจมีวัตถุประสงค์ 3 ข้อและรายชื่อในหนังสือ: บีบระยะให้จบใน 1 หน้า */
+.letter-page.coop { line-height: 1.15; }
+.letter-page.coop .date { margin: 2mm 0 3mm 70mm; }
+.letter-page.coop .para { margin-top: 3mm; }
+.letter-page.coop .sign { margin-top: 6mm; }
+.letter-page.coop .sign-space { height: 12mm; }
+.letter-page.coop .foot { bottom: 14mm; }
+
+/* --- หน้ารายชื่อนักศึกษา (แนบหนังสือส่งตัว) --- */
+.list-page h2 { margin: 14mm 0 8mm; text-align: center; font-size: 16pt; font-weight: 700; }
+.list-page .kv2 { display: grid; grid-template-columns: 30mm 1fr; font-weight: 700; }
+.list-page .slist { padding-left: 15mm; }
+
+/* --- ซองจดหมาย DL --- */
+.page.env-page { width: 220mm; height: 110mm; min-height: 0; padding: 0; }
+.env-page .env-to { position: absolute; left: 64mm; right: 10mm; top: 38mm; display: flex; gap: 4mm;
+  font-size: 16pt; line-height: 1.3; }
+.env-page .env-lbl { flex: none; font-weight: 700; }
+
+/* --- แบบตอบรับ --- */
+.reply-page { padding: 10mm 20mm 15mm 25mm; line-height: 1.1; }
+.reply-page .reply-top { display: flex; justify-content: space-between; align-items: flex-start; min-height: 16mm; font-size: 14pt; }
+.reply-page .reply-logo { height: 16mm; }
+.reply-page h2 { margin: 4mm 0 0; text-align: center; font-size: 16pt; font-weight: 700; }
+.reply-page h3 { margin: 8mm 0 2mm; text-align: center; font-size: 16pt; font-weight: 700; }
+.reply-page .center { text-align: center; }
+.reply-page .kv { display: grid; grid-template-columns: 38mm 1fr; margin-top: 6mm; }
+.reply-page .kv .k { font-weight: 700; }
+.reply-page .kv .v { }
+.reply-page .students { list-style: none; margin: 1mm 0 0 38mm; padding: 0; }
+.reply-page .students li { display: flex; gap: 8mm; }
+.reply-page .students .sn { width: 66mm; }
+.reply-page .sec { font-weight: 700; margin-top: 3mm; }
+.reply-page .opt { padding-left: 10mm; display: flex; align-items: center; gap: 2mm; }
+.reply-page .cb { display: inline-block; width: 4mm; height: 4mm; border: 1.2px solid #000; vertical-align: -0.5mm; }
+.reply-page .line { display: flex; align-items: baseline; gap: 1.5mm; margin-top: 1mm; }
+.reply-page .line.in { padding-left: 10mm; }
+.reply-page .line .dots { flex: 1; min-height: 1.15em; }
+.reply-page .line .dots.fill { text-align: center; font-weight: 700; }
+.reply-page .line .dots.short { flex: 0 0 14mm; font-weight: 400; }
+.reply-page .line .gap { flex: 0 0 8mm; }
+.reply-page .line .rest { flex: 1; }
+.reply-page .line .cb { margin-right: 1mm; }
+.reply-page .reply-sign { width: 80mm; margin: 6mm 0 0 auto; }
+.reply-page .reply-foot { position: absolute; bottom: 10mm; left: 15mm; right: 15mm; text-align: center; font-size: 16pt; white-space: nowrap; }
+
+/* --- แบบตอบรับ แบบสหกิจศึกษา --- */
+.coop-reply .reply-box { width: 100mm; margin: 0 auto 7mm; padding: 1.5mm 0; border: 1.2px solid #000; border-radius: 4mm;
+  text-align: center; font-weight: 700; line-height: 1.3; }
+.coop-reply .hang { display: flex; }
+.coop-reply .hang .lbl { width: 18mm; flex: none; }
+.coop-reply .line { margin-top: 1.5mm; }
+.coop-reply .line.top { margin-top: 5mm; }
+.coop-reply .line b { white-space: nowrap; }
+.coop-reply .line .dots.val { padding-left: 4mm; }
+.coop-reply .line .dots.strong { font-weight: 700; }
+.coop-reply .line .dots.short { flex: 0 0 12mm; }
+.coop-reply .slist { margin: 3mm 0 0; }
+.coop-reply .sec { margin-top: 5mm; }
+.coop-reply .opts { padding-left: 25mm; margin-top: 4mm; }
+.coop-reply .opt { padding-left: 0; }
+.coop-reply .opt .dots { flex: 0 0 75mm; min-height: 1.15em; }
+.coop-reply .ack { margin: 5mm 0 0 10mm; }
+.coop-reply .reply-sign { margin-top: 2mm; }
+
+/* --- เส้นจุดไข่ปลา: ใช้ตัวจุดของฟอนต์ (12pt เหมือนไฟล์ Word) เพราะ border แบบ dotted จะหนาตอนบันทึกเป็น PDF --- */
+.reply-page .dots, .reply-page .kv .v { position: relative; }
+.reply-page .dots:empty::before { content: '\200B'; }
+.reply-page .dots::after, .reply-page .kv .v::after { content: '................................................................................................................................................................................................................................................................................................................................................................................................................';
+  position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; white-space: nowrap;
+  font-size: 12pt; font-weight: 400; line-height: 1.1; text-align: left; text-indent: 0; pointer-events: none; }
