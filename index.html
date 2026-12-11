@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบหนังสือส่งตัวฝึกงาน / สหกิจศึกษา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="kmitl-logo-orange.png">
+  <link rel="stylesheet" href="letter.css">
+  <link rel="stylesheet" href="request-form.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- หน้าเข้าสู่ระบบ -->
+  <section id="login" class="login hidden">
+    <form id="login-form" class="card">
+      <img src="kmitl-logo-orange.png" alt="ตราสถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
+      <h1>ระบบออกเอกสาร<br>สหกิจศึกษาและฝึกงาน</h1>
+      <p class="muted">คณะเทคโนโลยีการเกษตร สจล.<br>สำหรับเจ้าหน้าที่</p>
+      <label>รหัสเข้าใช้งาน
+        <input id="login-key" type="password" required autocomplete="current-password">
+      </label>
+      <button class="btn primary" type="submit">เข้าสู่ระบบ</button>
+      <p id="login-err" class="err"></p> 
+    </form>
+  </section>
+
+  <!-- หน้าหลัก: เมนูหมวดหมู่ (ซ้าย) + เนื้อหา (ขวา) -->
+  <main id="app" class="app hidden">
+    <aside class="side">
+      <div class="brand">
+        <img src="kmitl-logo-orange.png" alt="">
+        <div><span class="brand-name">KMITL</span><small>เอกสารสหกิจศึกษาและฝึกงาน</small></div>
+      </div>
+      <button id="btn-add" class="btn primary"><i data-icon="plus"></i> เพิ่มคำขอ</button>
+      <nav id="nav" class="nav"></nav>
+      <div class="side-foot">
+        <span id="sync-status" class="muted" aria-live="polite"></span>
+        <button id="btn-refresh" class="btn sm"><i data-icon="refresh"></i> โหลดข้อมูลใหม่</button>
+        <button id="btn-logout" class="btn sm ghost"><i data-icon="logout"></i> ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="view-head">
+        <h1 id="view-title"></h1>
+        <p id="view-desc" class="muted"></p>
+      </header>
+
+      <!-- หน้าหลัก (สรุปภาพรวม) -->
+      <div id="view-home" class="hidden"></div>
+
+      <!-- หน้ารายการ (ออกเอกสาร / ค้นหารายชื่อ) -->
+      <div id="view-list">
+        <div class="toolbar">
+          <nav id="tabs" class="tabs"></nav>
+          <div class="filters">
+            <select id="f-type" aria-label="ประเภท"></select>
+            <select id="f-program" aria-label="หลักสูตร"></select>
+            <select id="f-round" aria-label="รอบ"></select>
+            <input id="search" type="search" placeholder="ค้นหา ชื่อ / รหัส / บริษัท / เลขที่หนังสือ">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="thead"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" class="empty hidden">ไม่มีรายการ</p>
+        </div>
+
+        <div id="bulkbar" class="bulkbar hidden">
+          <span id="bulk-count"></span>
+          <button id="btn-bulk-print" class="btn primary"><i data-icon="printer"></i> หนังสือขอความอนุเคราะห์</button>
+          <button id="btn-bulk-sendoff" class="btn primary"><i data-icon="send"></i> หนังสือส่งตัว</button>
+          <button id="btn-bulk-clear" class="btn ghost">ยกเลิกการเลือก</button>
+        </div>
+      </div>
+
+      <!-- หน้าแก้แบบฟอร์มและข้อมูลกลาง -->
+      <div id="view-settings" class="hidden"></div>
+    </section>
+  </main>
+
+  <!-- เมนูคำสั่งอื่นของแต่ละรายการ -->
+  <div id="menu" class="menu hidden" role="menu"></div>
+
+  <!-- หน้าต่างดูตัวอย่าง/พิมพ์ -->
+  <div id="preview-modal" class="modal hidden">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <strong id="preview-title">ตัวอย่างหนังสือ</strong>
+        <span class="muted">คลิกที่ข้อความเพื่อแก้ไขก่อนพิมพ์ได้</span>
+        <div class="spacer"></div>
+        <button id="btn-envelope" class="btn" title="พิมพ์หน้าซอง DL 220 x 110 มม. แยกจากหนังสือ"><i data-icon="mail"></i> พิมพ์ซอง</button>
+        <button id="btn-print" class="btn primary"><i data-icon="printer"></i> ออกเลขที่และพิมพ์</button>
+        <button class="btn ghost" data-close>ปิด</button>
+      </div>
+      <div class="preview">
+        <div id="preview" class="preview-docs"></div>
+        <p class="preview-env-label">ซองจดหมาย (พิมพ์แยกด้วยปุ่ม พิมพ์ซอง)</p>
+        <div id="preview-env" class="preview-docs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าต่างเพิ่ม/แก้ไขคำขอ -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-box xl">
+      <div class="modal-head">
+        <strong id="edit-title">เพิ่มคำขอ</strong>
+        <span id="edit-sub" class="muted"></span>
+        <div class="spacer"></div>
+        <button class="btn ghost" data-close>ปิด</button>
+      </div>
+      <div class="edit-body"><div id="editor"></div></div>
+    </div>
+  </div>
+
+  <!-- หน้าต่างอัปโหลดฉบับลงนาม -->
+  <div id="upload-modal" class="modal hidden">
+    <form id="upload-form" class="modal-box upload-box">
+      <div class="modal-head"><strong id="upload-title">อัปโหลดฉบับที่ลงนามแล้ว</strong><div class="spacer"></div>
+        <button type="button" class="btn ghost" data-close>ปิด</button></div>
+      <div class="upload-cols">
+        <div class="modal-body">
+          <p id="upload-info"></p>
+          <label id="upload-file-wrap">ไฟล์สแกน (PDF หรือรูปภาพ)
+            <input id="upload-file" type="file" accept="application/pdf,image/*">
+          </label>
+          <label id="upload-send-wrap" class="send-choice">
+            <input id="upload-send" type="checkbox">
+            <span><b><i data-icon="mail"></i>ส่งอีเมลให้บริษัทและนักศึกษาทันที</b>
+              <small id="upload-send-hint"></small></span>
+          </label>
+          <p id="upload-recipients" class="muted"></p>
+        </div>
+        <section id="mail-panel" class="mail-panel hidden" aria-label="ตรวจอีเมลก่อนส่ง">
+          <h2>ตรวจอีเมลก่อนส่ง</h2>
+          <dl id="mail-meta" class="mail-info"></dl>
+          <label>หัวเรื่อง
+            <input id="mail-subject" type="text" maxlength="250">
+          </label>
+          <label>เนื้อความ
+            <textarea id="mail-body" rows="13"></textarea>
+          </label>
+          <div class="mail-note">
+            <span class="muted">แก้ที่นี่มีผลเฉพาะอีเมลฉบับนี้</span>
+            <button id="btn-mail-reset" type="button" class="link">คืนข้อความตามแบบ</button>
+          </div>
+        </section>
+      </div>
+      <div class="upload-foot">
+        <label id="mail-ok-wrap" class="mail-ok hidden">
+          <input id="mail-ok" type="checkbox"> ตรวจผู้รับ หัวเรื่อง เนื้อความ และไฟล์แนบแล้ว
+        </label>
+        <button id="btn-upload" class="btn primary" type="submit">อัปโหลด</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="print-root"></div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="loading" class="loading hidden"><div class="spinner"></div></div>
+
+  <script src="icons.js"></script>
+  <script src="config.js"></script>
+  <script src="settings.js"></script>
+  <script src="thai-address.js"></script>
+  <script src="address.js"></script>
+  <script src="template.js"></script>
+  <script src="request-form.js"></script>
+  <script src="settings-page.js"></script>
+  <script src="home.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

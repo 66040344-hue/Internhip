@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ขอหนังสือส่งตัวฝึกงาน / สหกิจศึกษา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="kmitl-logo-orange.png">
+  <link rel="stylesheet" href="request-form.css">
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <img src="kmitl-logo-orange.png" alt="ตราสถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง">
+      <p id="org-name" class="org"></p>
+      <h1>ขอหนังสือส่งตัวฝึกงาน / สหกิจศึกษา</h1>
+      <p class="lede">ข้อมูลที่กรอกจะพิมพ์ลงในหนังสือส่งตัวตามที่กรอกทุกตัวอักษร
+        ตรวจชื่อบริษัท ตำแหน่งผู้รับ และวันที่ให้ถูกต้องก่อนส่ง</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="gate" class="gate" hidden>
+      <h2>เข้าสู่ระบบด้วยบัญชีนักศึกษา</h2>
+      <p>ใช้อีเมลนักศึกษา KMITL (รหัสนักศึกษา 8 หลัก@kmitl.ac.th) เท่านั้น
+        กรอกคำขอได้ <strong>1 ครั้งต่อ 1 รอบ</strong> หากกรอกผิดให้ติดต่อเจ้าหน้าที่เพื่อลบข้อมูลเดิมแล้วกรอกใหม่</p>
+      <div id="g-button"></div>
+      <p id="gate-err" class="gate-err" role="alert"></p>
+    </section>
+
+    <section id="submitted" class="gate" hidden>
+      <div class="who"><span id="who-submitted"></span><button type="button" class="link" data-logout>ออกจากระบบ</button></div>
+      <p class="locked-notice">บัญชีนี้ส่งคำขอในรอบนี้ไปแล้ว ไม่สามารถกรอกซ้ำได้
+        หากต้องการแก้ไขข้อมูล กรุณาติดต่อเจ้าหน้าที่เพื่อลบข้อมูลเดิม แล้วจึงกรอกใหม่</p>
+    </section>
+
+    <div id="student-wrap" hidden>
+      <div class="who"><span id="who"></span><button type="button" class="link" data-logout>ออกจากระบบ</button></div>
+      <div id="student-form"></div>
+    </div>
+
+    <section id="done" class="done" hidden tabindex="-1">
+      <h2>ส่งคำขอแล้ว</h2>
+      <p id="done-who"></p>
+      <ol class="next">
+        <li><strong>เจ้าหน้าที่ตรวจข้อมูลและออกหนังสือ</strong><span>ถ้าข้อมูลไม่ครบ เจ้าหน้าที่จะติดต่อกลับทางอีเมลหรือโทรศัพท์</span></li>
+        <li><strong>ผู้บริหารลงนาม</strong><span>หนังสือจะได้เลขที่และลงวันที่ในขั้นนี้</span></li>
+        <li><strong>ส่งถึงบริษัทและคุณทางอีเมล</strong><span id="done-mail"></span></li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="settings.js"></script>
+  <script src="thai-address.js"></script>
+  <script src="address.js"></script>
+  <script src="request-form.js"></script>
+  <script src="form.js"></script>
+</body>
+</html>
